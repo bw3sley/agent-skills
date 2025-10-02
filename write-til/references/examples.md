@@ -13,8 +13,7 @@ These examples reflect the expected style: short, practical, specific, and suita
 
 ### Output
 
-```md
-
+````md
 ---
 title: "Usar `git pull --rebase` em vez de `git pull`"
 author: "bw3sley"
@@ -23,7 +22,6 @@ tags:
   - git
   - rebase
 created_at: "2026-07-01"
-
 ---
 
 # Usar `git pull --rebase` em vez de `git pull`
@@ -36,7 +34,8 @@ Se houver conflitos durante o rebase, é possível abortar a operação e voltar
 git pull --rebase origin main
 git rebase --abort
 ```
-```
+````
+
 
 ## Example 2
 
@@ -49,8 +48,7 @@ git rebase --abort
 
 ### Output
 
-```md
-
+````md
 ---
 title: "Desativar a versão no header `Server` do NGINX"
 author: "bw3sley"
@@ -60,7 +58,6 @@ tags:
   - headers
   - security
 created_at: "2026-07-01"
-
 ---
 
 # Desativar a versão no header `Server` do NGINX
@@ -74,7 +71,8 @@ http {
     server_tokens off;
 }
 ```
-```
+````
+
 
 ## Example 3
 
@@ -89,8 +87,7 @@ http {
 
 ### Output
 
-```md
-
+````md
 ---
 title: "Entendendo códigos HTTP 1xx"
 author: "bw3sley"
@@ -99,7 +96,6 @@ tags:
   - http
   - status-codes
 created_at: "2026-07-01"
-
 ---
 
 # Entendendo códigos HTTP 1xx
@@ -109,7 +105,8 @@ Os códigos HTTP entre `100` e `199` representam respostas informativas. Eles in
 Alguns exemplos comuns são `100 Continue`, `101 Switching Protocols` e `103 Early Hints`.
 
 Exemplo: `101 Switching Protocols` é usado quando o servidor aceita mudar de protocolo, como em conexões com WebSocket.
-```
+````
+
 
 ## Example 4
 
@@ -121,8 +118,7 @@ Exemplo: `101 Switching Protocols` é usado quando o servidor aceita mudar de pr
 
 ### Output
 
-```md
-
+````md
 ---
 title: "Rodar um container já criado"
 author: "bw3sley"
@@ -131,7 +127,6 @@ tags:
   - docker
   - containers
 created_at: "2026-07-01"
-
 ---
 
 # Rodar um container já criado
@@ -144,7 +139,8 @@ Você pode informar tanto o nome quanto o ID do container.
 docker start NOME_DO_CONTAINER
 docker start ID_DO_CONTAINER
 ```
-```
+````
+
 
 ## Example 5
 
@@ -156,8 +152,7 @@ docker start ID_DO_CONTAINER
 
 ### Output
 
-```md
-
+````md
 ---
 title: "Criar um commit no passado"
 author: "bw3sley"
@@ -166,16 +161,13 @@ tags:
   - git
   - commits
 created_at: "2026-07-01"
-
 ---
 
 # Criar um commit no passado
 
-É possível definir uma data personalizada ao criar um commit usando a flag `--date`.
-
-Isso pode ser útil em cenários específicos de reconstrução de histórico ou testes.
+É possível definir a data de autoria ao criar um commit usando a flag `--date`.
 
 ```shell
-git commit --date="1 year ago" -m "🎉: initial commit"
+git commit --date="1 year ago" -m ":tada: chore: initial commit"
 ```
-```
+````
