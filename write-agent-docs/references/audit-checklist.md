@@ -11,6 +11,7 @@ Compare each claim with the repository:
 - [ ] Aliases match the config files
 - [ ] Tokens, fonts, and radius values in `DESIGN.md` match the CSS
 - [ ] Tables, routes, and error codes match the code
+- [ ] In an API, the routes table is complete and the steps to create a table, add a route and write a test exist and still work
 
 ## 2. Rules
 
@@ -26,22 +27,23 @@ Compare each claim with the repository:
 
 ## 4. Structure
 
-- [ ] `CLAUDE.md` imports the root file with `@AGENTS.md`
+- [ ] Each `CLAUDE.md` imports the `AGENTS.md` next to it with `@AGENTS.md`
+- [ ] In a monorepo, every part is in the root table, and each part's own rules are in its own file
 - [ ] Folder guides are listed in the root file
 - [ ] The same rule is not repeated or contradicted in two docs
-- [ ] Folders with real local rules have a guide, and trivial folders do not (see the folder structure reference)
+- [ ] Folders with real local rules have a guide, and trivial folders do not (see "When a folder gets its own guide" in SKILL.md)
 
 ## 5. Conventions
 
-- [ ] Compare with the conventions reference. List differences as suggestions, not errors.
+- [ ] Compare with the conventions reference and the ones that match the project. List a difference only when the project is inconsistent about it or the user asked to adopt the conventions. A consistent local choice is not a finding.
 
 ## Report
 
-Group findings in this order:
+Write it in the user's language. Within each group, put what would mislead an agent today first and wording problems last. Group findings in this order:
 
 1. **Wrong:** a description that does not match the repository, a rule that most of the code clearly ignores, or a doc that does not work, such as a `CLAUDE.md` without the import.
 2. **Decide:** a rule and the code disagree, and the code does not clearly follow one side.
-3. **Code issues:** the rule is still right, and a few files break it.
+3. **Code issues:** the rule is still right and a few files break it, or a bug you came across.
 4. **Suggested:** missing or different from the conventions.
 
 Say what you could not verify. If a group is empty, leave it out.
