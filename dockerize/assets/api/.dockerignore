@@ -1,0 +1,16 @@
+**/node_modules
+**/.next
+**/dist
+**/coverage
+**/*.tsbuildinfo
+**/*.log
+**/.env*
+**/.npmrc
+**/*.pem
+**/*.key
+**/.git
+**/.vercel
+**/.neon
+**/.mcp.json
+**/.claude
+**/.codex
