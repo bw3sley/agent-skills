@@ -1,12 +1,14 @@
 # Agent Skills
 
-A set of [Agent Skills](https://agentskills.io) that teach coding agents how I build things: how to structure a React app, write a Fastify API, model a database, ship a Docker image, document a repo and write commits.
+<a href="https://github.com/bw3sley/agent-skills/blob/main/LICENSE.md">
+    <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License"/>
+</a>
 
-Each folder is one skill. It follows the agentskills.io format: a `SKILL.md` with `name` and `description`, plus `references/` and `assets/` the agent reads only when the task needs them.
+</br>
 
-## About
+## 💻 About this project
 
-The skills encode the choices I repeat in every project, so an agent starts from them instead of guessing. They were written and tested one by one: each ran on real tasks with and without the skill, and the differences fed back into the text.
+Agent Skills is a set of [Agent Skills](https://agentskills.io) that teach coding agents how I build things: how to structure a React app, write a Fastify API, model a database, ship a Docker image, document a repo and write commits. Each folder is one skill, with a `SKILL.md` and the `references/` and `assets/` an agent reads only when the task needs them.
 
 | Skill | What it does |
 |---|---|
@@ -22,40 +24,36 @@ The skills encode the choices I repeat in every project, so an agent starts from
 | [`write-commits`](write-commits) | Commit messages with gitmoji and semantic types |
 | [`write-til`](write-til) | Short "Today I Learned" posts in Brazilian Portuguese |
 
-## Cloning repo
+The skills encode the choices I repeat in every project, so an agent starts from them instead of guessing. I wrote and tested them one by one: each ran on real tasks with and without the skill, and the differences went back into the text.
+
+I'll be happy if you could send me any feedback about the project, code, structure or anything that you can report that could make me better as a developer!
+
+And you can use this project as you wish!
+
+## :octocat: Cloning repo
 
 ```bash
-git clone https://github.com/bw3sley/agent-skills.git
-cd agent-skills
+$ git clone https://github.com/bw3sley/agent-skills.git
+
+$ cd agent-skills
+
+$ cp -r write-react write-fastify ~/.claude/skills/
 ```
 
-Copy the skills you want into the folder your agent reads:
+Use `~/.codex/skills/` instead for Codex, and copy the skills you want. To check one against the spec, run `pip install skills-ref` and then `agentskills validate write-react`.
 
-```bash
-# Claude Code
-cp -r write-react write-fastify ~/.claude/skills/
+## 🚀 Built with
 
-# Codex
-cp -r write-react write-fastify ~/.codex/skills/
-```
+This project was built with:
 
-To check a skill against the spec:
+- Agent Skills format
+- Markdown
+- Mermaid
 
-```bash
-pip install agentskills
-agentskills validate write-react
-```
+## 📩 Reach me out
 
-## Built with
+You can reach me at bw3sley@gmail.com or connect with me at [LinkedIn](https://www.linkedin.com/in/bw3sley)
 
-- [Agent Skills](https://agentskills.io) format
-- Markdown, with a few TypeScript, Dockerfile and config templates under `assets/`
-- Mermaid, for the diagrams the skills draw
+## 📝 License
 
-## Reach me out
-
-- GitHub: [@bw3sley](https://github.com/bw3sley)
-
-## License
-
-No license file yet. Add one before accepting contributions or reuse.
+This project is licensed under the MIT License - see the [LICENSE.md](./LICENSE.md) file for details.
