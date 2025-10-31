@@ -14,6 +14,7 @@ Agent Skills is a set of [Agent Skills](https://agentskills.io) that teach codin
 |---|---|
 | [`write-react`](write-react) | React apps with Vite or Next.js: folders, components, UI primitives, data fetching, forms, stores and tests |
 | [`write-fastify`](write-fastify) | Fastify APIs with Zod-typed routes, one file per action, shared error handler, Swagger and Vitest e2e tests |
+| [`write-fastapi`](write-fastapi) | FastAPI APIs with Rocketseat-inspired layers, Pydantic, async SQLAlchemy and pytest |
 | [`write-drizzle`](write-drizzle) | Postgres layer with Drizzle: naming, one file per table, safe migrations and renames |
 | [`write-prisma`](write-prisma) | Same job for projects that use Prisma: models, relations, migrations, seeds and queries |
 | [`draw-diagrams`](draw-diagrams) | Mermaid diagrams (ER, sequence, flows) kept in one living GitHub issue or in Linear |
