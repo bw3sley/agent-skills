@@ -1,15 +1,15 @@
 ---
 name: write-fastapi
-description: Build or change Python FastAPI APIs using the user's Rocketseat-inspired layered style, Pydantic validation, async SQLAlchemy and pytest. Use when creating a FastAPI backend or adding or changing its endpoints, persistence, errors or tests.
+description: Build or change Python FastAPI APIs using the user's Rocketseat-inspired layered style, Pydantic validation, async SQLAlchemy and pytest. Use when creating a FastAPI or Python API backend, or adding or changing its endpoints, persistence, errors or tests, even if the user only says "create the API in Python" or "add a route" and never mentions FastAPI by name. For Node.js APIs use write-fastify.
 ---
 
 # Write FastAPI
 
-Use the [Rocketseat FastAPI course project](https://github.com/rocketseat-education/python-fastapi-commits) as the starting point for the separation of responsibilities below. Its code is a teaching example, not a template to copy verbatim. Consult current framework documentation for version-sensitive APIs.
+Use the [Rocketseat FastAPI course project](https://github.com/rocketseat-education/python-fastapi-commits) as the starting point for the separation of responsibilities below. Its code is a teaching example, not a template to copy verbatim. The link is optional context; the rules here are enough. Target current APIs in new code: Pydantic v2 (`model_validate`, `ConfigDict`), SQLAlchemy 2.0 async (`async_sessionmaker`, `Mapped`) and FastAPI `lifespan` instead of `on_event`. Consult current framework documentation for anything else version-sensitive.
 
 ## Choose the path
 
-- **Existing API:** inspect its dependencies, two routes, persistence, error handling and tests first. Follow its established architecture, database, sync/async approach and tooling; do not introduce layers or migrate a stack for a single endpoint.
+- **Existing API:** inspect its dependencies, a couple of existing routes, persistence, error handling and tests first. Follow its established architecture, database, sync/async approach and tooling; do not introduce layers or migrate a stack for a single endpoint.
 - **New API:** use FastAPI, Pydantic, async SQLAlchemy and pytest. Choose the database and driver to fit the request; the course uses SQLite with aiosqlite. Declare dependencies and development commands using the project's chosen Python tooling, with compatible versions and a lockfile where supported. Configure the database URL outside source code.
 
 ## Shape
@@ -37,14 +37,14 @@ The course uses repository and controller interfaces to isolate dependencies. De
 3. Use 200 for reads, 201 for creation, and 204 with no response body for deletion or updates that return nothing. Preserve an existing API contract. Return 404 for missing resources and 409 for uniqueness conflicts when appropriate.
 4. Add focused tests and run the project's checks.
 
-For lists, use bounded pagination and deterministic ordering with a unique tie-breaker. Enforce uniqueness with a database constraint and translate the relevant integrity error; a prior lookup alone cannot prevent concurrent duplicates.
+For lists, use bounded pagination and deterministic ordering with a unique tie-breaker.
 
 ## Persistence and errors
 
 - Pair async routes and repository operations with an async driver and session; do not run blocking database calls on the event loop. Close sessions reliably, commit successful writes, and roll back failed transactions. Do not share one mutable session between concurrent requests.
 - Use migrations for schema changes in persistent projects. Do not copy the course's hard-coded database path, credentials, or committed database into a new application.
 - Map expected domain errors to consistent HTTP responses in one place. Preserve framework validation and HTTP exceptions. Log unexpected exceptions server-side and return a generic 500 without exposing internals; never swallow an exception or return `None` as an error response.
-- Treat unique-constraint failures narrowly, roll back the failed transaction before reuse, and re-raise unrelated database errors.
+- Enforce uniqueness with a database constraint; a prior lookup alone cannot prevent concurrent duplicates. Treat unique-constraint failures narrowly, roll back the failed transaction before reuse, and re-raise unrelated database errors.
 
 ## Tests and finish
 

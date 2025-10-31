@@ -38,7 +38,7 @@ $ git clone https://github.com/bw3sley/agent-skills.git
 
 $ cd agent-skills
 
-$ cp -r write-react write-fastify ~/.claude/skills/
+$ cp -r write-react write-fastify write-fastapi ~/.claude/skills/
 ```
 
 Use `~/.codex/skills/` instead for Codex, and copy the skills you want. To check one against the spec, run `pip install skills-ref` and then `agentskills validate write-react`.
