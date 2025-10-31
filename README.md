@@ -18,6 +18,7 @@ The skills encode the choices I repeat in every project, so an agent starts from
 | [`write-agent-docs`](write-agent-docs) | `AGENTS.md`, `CLAUDE.md` and `DESIGN.md` for apps, APIs and monorepos |
 | [`dockerize`](dockerize) | Production Docker images for Vite, Next.js standalone, Fastify and NestJS |
 | [`add-seo`](add-seo) | Meta tags, canonical URLs, robots, sitemaps and link previews in HTML, Vite and Next.js |
+| [`write-readme`](write-readme) | READMEs for apps, monorepos (root plus one per package), libraries and collections of exercises |
 | [`write-commits`](write-commits) | Commit messages with gitmoji and semantic types |
 | [`write-til`](write-til) | Short "Today I Learned" posts in Brazilian Portuguese |
 
