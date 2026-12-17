@@ -1,6 +1,6 @@
 ---
 name: semantic-commits
-description: Creates git commit messages combining gitmoji emoji prefixes with semantic/conventional commit types (e.g. ":sparkles: feat: add user login"). Use when the user asks to commit changes, write a commit message, or create a git commit in this style.
+description: 'Creates git commit messages combining gitmoji emoji prefixes with semantic/conventional commit types (e.g. ":sparkles: feat: add user login"). Use when the user asks to commit changes, write a commit message, or create a git commit in this style.'
 ---
 
 # Semantic Commits
