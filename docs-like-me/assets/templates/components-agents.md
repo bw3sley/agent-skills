@@ -8,14 +8,15 @@ Rules for `src/components/ui/`. Primitives are generic: anything with {{project}
 
 | Rule | Detail |
 |---|---|
-| **File names** | `kebab-case.tsx` |
-| **Exports** | Named exports only |
+| **File names** | `kebab-case.tsx`, one component per file. The parts of a composition share a file |
+| **Exports** | Named exports only. With more than one component or variant in the file, one `export { … }` at the end |
 | **Functions** | `function Name() {}` declarations. Variant configs still use `const` |
 | **Styling** | `tailwind-variants` (`tv`) and `cn()`, with semantic tokens only |
-| **Variants** | Expose `variant` and `size` when the primitive has a visual choice |
+| **Sizes** | Tailwind's default scale. No fixed values such as `size-[32px]`: use the closest step |
+| **Variants** | Expose `variant` and `size`. Add only the options that the UI uses |
 | **Types** | Extend `ComponentProps<"element">` or `ComponentProps<typeof Primitive.X>`. No `forwardRef` |
-| **Overrides** | Call `cn(variants(...), className)` in that order so the consumer wins |
-| **Accessibility** | Use Radix for focus traps, portals, and complex keyboard behavior |
+| **Overrides** | Pass `className` last, as in `xVariants({ variant, size, className })`, so the consumer wins |
+| **Accessibility** | Use the native element when it is enough. Use Radix for focus traps, portals, and complex keyboard behavior |
 | **Icons** | `lucide-react` only |
 
 ## Pattern 1: Simple
@@ -25,9 +26,8 @@ For one element, such as `Button` or `Badge`.
 ```tsx
 import type { ComponentProps } from "react";
 import { tv, type VariantProps } from "tailwind-variants";
-import { cn } from "@/lib/utils";
 
-export const badgeVariants = tv({
+const badgeVariants = tv({
   base: "inline-flex items-center gap-1 border font-medium",
   variants: {
     variant: {
@@ -35,22 +35,23 @@ export const badgeVariants = tv({
       outline: "border-border bg-transparent text-foreground",
     },
     size: {
-      sm: "px-1.5 py-0.5 text-xs",
-      md: "px-2 py-0.5 text-sm",
+      sm: "px-1 text-xs",
+      md: "px-2 text-sm",
     },
   },
   defaultVariants: { variant: "default", size: "md" },
 });
 
-export type BadgeVariants = VariantProps<typeof badgeVariants>;
-
-export interface BadgeProps extends ComponentProps<"span">, BadgeVariants {}
-
-export function Badge({ className, variant, size, ...props }: BadgeProps) {
-  return (
-    <span className={cn(badgeVariants({ variant, size }), className)} {...props} />
-  );
+function Badge({
+  className,
+  variant,
+  size,
+  ...props
+}: ComponentProps<"span"> & VariantProps<typeof badgeVariants>) {
+  return <span className={badgeVariants({ variant, size, className })} {...props} />;
 }
+
+export { Badge, badgeVariants };
 ```
 
 ## Pattern 2: Composition
