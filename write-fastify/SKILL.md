@@ -35,10 +35,10 @@ src/
   env.ts             # Zod-parsed environment, the only reader of process.env
   error-handler.ts
   errors/client-error.ts
-  http/              # one file per action: create-link.ts, get-link.ts
+  http/              # one file per action and colocated spec: create-link.ts, create-link.spec.ts
   http/middlewares/  # shared hooks such as verify-jwt.ts, when needed
   db/                # client.ts, schema/ (one file per table), migrations/
-tests/               # one spec per route: create-link.spec.ts
+tests/setup.ts       # shared database setup, when needed
 ```
 
 `app.ts` and `server.ts` are separate so that tests can import the app without opening a port.
@@ -47,7 +47,7 @@ tests/               # one spec per route: create-link.spec.ts
 
 1. Create `src/http/<action>.ts`, named after what it does: `create-link.ts` exports `createLink`.
 2. Register it in `src/app.ts`.
-3. Write `tests/<action>.spec.ts`.
+3. Write `src/http/<action>.spec.ts` next to the route.
 4. Run the [checks](#before-finishing).
 
 ```ts
@@ -174,10 +174,10 @@ In an older project, `ClientError` may take only a message and always answer 400
 
 ## Tests
 
-Tests are e2e only: the real app and a real Postgres, through `app.inject`, which is part of Fastify, so there is no need for supertest or an open port. Don't mock the database, and don't add unit tests unless asked.
+Keep each route test next to its route; exclude `**/*.spec.ts` from production TypeScript builds. Tests are e2e only: the real app and a real Postgres, through `app.inject`, which is part of Fastify, so there is no need for supertest or an open port. Don't mock the database, and don't add unit tests unless asked.
 
 ```ts
-// tests/create-link.spec.ts
+// src/http/create-link.spec.ts
 import { beforeEach, describe, expect, it } from "vitest";
 import { app } from "@/app";
 import { db } from "@/db/client";
